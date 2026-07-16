@@ -1,0 +1,20 @@
+// zedek.co glassmorphism mixin
+// Combines the asymmetric shape with a translucent, frosted surface.
+// Requires --zedek-* tokens to be emitted on the same or an ancestor
+// selector (see _tokens.scss, zedek-glass-tokens mixin).
+
+@use 'shape' as *;
+
+@mixin zedek-glass {
+  @include zedek-shape;
+
+  /* stylelint-disable-next-line carbon/theme-use -- zedek custom glass token */
+  background: var(--zedek-glass-bg);
+  /* stylelint-disable-next-line carbon/theme-use -- zedek custom glass token */
+  border: 1px solid var(--zedek-glass-border);
+  /* stylelint-disable-next-line carbon/theme-use -- zedek custom glass token */
+  box-shadow: var(--zedek-glass-shadow);
+  backdrop-filter: blur(var(--zedek-blur)) saturate(var(--zedek-saturate));
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari backdrop-filter support */
+  -webkit-backdrop-filter: blur(var(--zedek-blur)) saturate(var(--zedek-saturate));
+}

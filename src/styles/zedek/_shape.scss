@@ -1,0 +1,9 @@
+// zedek.co asymmetric corner mixin
+// Rounds the top-left and bottom-right corners only, leaving the top-right
+// and bottom-left square. This is the signature zedek.co shape.
+// Uses the border-radius shorthand (TL TR BR BL) so the diagonal flips
+// correctly in RTL layouts.
+
+@mixin zedek-shape {
+  border-radius: var(--zedek-radius-tl, 0) 0 var(--zedek-radius-br, 0) 0;
+}

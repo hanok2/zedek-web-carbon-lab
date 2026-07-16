@@ -1,0 +1,27 @@
+// zedek.co glassmorphism design tokens
+// Emits CSS custom properties for the glassy/asymmetric-corner theme.
+// These reference Carbon's own --cds-* custom properties (emitted by the
+// theme() mixin) so they stay correct in both light and dark modes.
+
+@use '@carbon/react/scss/config' as *;
+
+/// Default radius for the asymmetric corners (top-left + bottom-right).
+$zedek-radius: 14px !default;
+
+/// Emit all --zedek-* custom properties on the current selector.
+/// Call this AFTER @include theme(...) so var(--cds-*) resolves correctly.
+@mixin zedek-glass-tokens {
+  // Asymmetric corner radius
+  --zedek-radius: #{$zedek-radius};
+  --zedek-radius-tl: #{$zedek-radius};
+  --zedek-radius-br: #{$zedek-radius};
+
+  // Frosted-glass blur and saturation
+  --zedek-blur: 16px;
+  --zedek-saturate: 160%;
+
+  // Translucent surface derived from Carbon layer tokens (theme-aware)
+  --zedek-glass-bg: color-mix(in srgb, var(--#{$prefix}-layer-02) 62%, transparent);
+  --zedek-glass-border: color-mix(in srgb, var(--#{$prefix}-layer-01) 45%, transparent);
+  --zedek-glass-shadow: 0 8px 32px color-mix(in srgb, #000 22%, transparent);
+}

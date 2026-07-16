@@ -1,0 +1,8 @@
+// zedek.co theme entry point
+// Forward the mixins (tokens, shape, glass) for use in the main index.scss,
+// and include the override CSS rules.
+
+@forward 'tokens';
+@forward 'shape';
+@forward 'glass';
+@use 'overrides';

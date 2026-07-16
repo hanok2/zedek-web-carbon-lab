@@ -1,0 +1,53 @@
+// zedek.co Carbon component overrides
+// Applies the glassmorphism surface to Carbon "container" components
+// (tiles, layers, modals, panels, notifications) and the asymmetric
+// corner shape to interactive elements (buttons, inputs, tags).
+// Buttons keep their own brand/variant background colors; only the
+// corner shape changes so primary/secondary/etc. remain distinguishable.
+
+@use '@carbon/react/scss/config' as *;
+@use 'glass' as *;
+@use 'shape' as *;
+
+// --- Glass surfaces (translucent + frosted + asymmetric corners) ---
+
+.zedek--glass,
+.#{$prefix}--tile,
+.#{$prefix}--layer,
+.#{$prefix}--modal,
+.#{$prefix}--side-panel,
+.#{$prefix}--inline-notification,
+.#{$prefix}--toast-notification,
+.#{$prefix}--accordion__content {
+  @include zedek-glass;
+}
+
+// --- Asymmetric corners only (keep existing backgrounds) ---
+
+.#{$prefix}--btn,
+.#{$prefix}--text-input,
+.#{$prefix}--text-area,
+.#{$prefix}--select__input,
+.#{$prefix}--combo-box,
+.#{$prefix}--tag {
+  @include zedek-shape;
+}
+
+// --- Accessibility: honor reduced transparency ---
+
+@media (prefers-reduced-transparency: reduce) {
+  .zedek--glass,
+  .#{$prefix}--tile,
+  .#{$prefix}--layer,
+  .#{$prefix}--modal,
+  .#{$prefix}--side-panel,
+  .#{$prefix}--inline-notification,
+  .#{$prefix}--toast-notification,
+  .#{$prefix}--accordion__content {
+    backdrop-filter: none;
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Safari backdrop-filter support */
+    -webkit-backdrop-filter: none;
+    /* stylelint-disable-next-line carbon/theme-use -- fallback to opaque Carbon layer token */
+    background: var(--#{$prefix}-layer-02);
+  }
+}
